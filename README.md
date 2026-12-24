@@ -1,33 +1,43 @@
-# Disabled Items
+<h1 align="center"><a href="https://www.curseforge.com/minecraft/mc-mods/disabled-items"><img src="media/banner.png" alt="Disabled Items"></a></h1>
 
-Switches items off for a modpack. List the items you do not want and they are gone: no recipes, no loot, no trades, no use, and hidden from the creative menu and recipe viewers.
+<p align="center">For modpack authors. List the items you do not want, and they are gone from the pack.</p>
 
-- One list of single items, whole mods (`somemod:*`) or item tags (`#c:ingots/copper`).
-- Removes every recipe whose result is a disabled item, of any recipe type, modded ones included.
-- Removes them from all loot tables: chests, mob drops, block drops, fishing, archaeology.
-- Removes villager and wandering trader trades that give or want them.
-- Blocks using and placing them, with a message above the hotbar.
-- Deletes them from player inventories, armour and off hand included, twice a second.
-- A dropped one vanishes when a player walks over it.
-- Hides them from creative tabs and creative search.
-- Adds them to the `c:hidden_from_recipe_viewers` item tag, which JEI, EMI and REI leave out of their lists.
-- Every part can be switched off on its own, and `/reload` picks up changes on the server.
+<p align="center">
+<a href="https://www.curseforge.com/minecraft/mc-mods/disabled-items"><img src="https://img.shields.io/curseforge/dt/1855744?style=flat-square&label=downloads&labelColor=0f1113&color=FF5555" alt="Downloads on CurseForge"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/disabled-items/files"><img src="https://img.shields.io/badge/Minecraft-26.4.1-FF5555?style=flat-square&labelColor=0f1113" alt="Minecraft 26.4.1"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-FF5555?style=flat-square&labelColor=0f1113" alt="MIT licence"></a>
+</p>
 
-This source builds the NeoForge and Fabric jars for Minecraft 26.4.1. No other mods are needed.
+<table>
+<tr>
+<td width="50%"><img src="media/creative-vanilla.png" alt="Creative search showing all netherite items"></td>
+<td width="50%"><img src="media/creative-disabled.png" alt="Creative search with the netherite gear gone"></td>
+</tr>
+<tr>
+<td>Without the mod</td>
+<td>With netherite gear disabled</td>
+</tr>
+</table>
 
-| Creative search without the mod | With netherite gear disabled |
+## What it does to a disabled item
+
+| | |
 | --- | --- |
-| ![Creative search showing all netherite items](media/creative-vanilla.png) | ![Creative search with the netherite gear gone](media/creative-disabled.png) |
+| **Recipes** | Every recipe that makes it is removed, modded recipe types included. |
+| **Loot** | It is gone from chests, mob drops, block drops, fishing and archaeology. |
+| **Trades** | Villagers and wandering traders no longer give or want it. |
+| **Use** | Using and placing it fail, with a message above the hotbar. |
+| **Inventories** | It is deleted from players twice a second, armour and off hand included. |
+| **Pickup** | A dropped one vanishes when a player walks over it. |
+| **Menus** | It is hidden from creative tabs and search, and from JEI, EMI and REI through the `c:hidden_from_recipe_viewers` tag. |
 
-## Install
+Each part can be switched off on its own.
 
-Put the jar for your loader in the server's `mods` folder. Put it on the client too for singleplayer, and to hide items from the creative menu. Everything else runs on the server.
+![The message a player sees](media/use-blocked.jpg)
 
-## Config
+## Quick start
 
-Edit `config/disableditems.json`, then run `/reload` or restart. The file is made on first start, with an empty list. Ship it with your pack.
-
-The creative menu does not follow `/reload`. It changes when you leave and rejoin the world, or on a server when you restart your game.
+Start the game once, then edit `config/disableditems.json` and run `/reload`:
 
 ```json
 {
@@ -35,6 +45,14 @@ The creative menu does not follow `/reload`. It changes when you leave and rejoi
   "message": "This item is disabled in this modpack."
 }
 ```
+
+That is one item, everything from a mod, and an item tag. Ship the file with your pack.
+
+## Config
+
+Edit `config/disableditems.json`, then run `/reload` or restart. The file is made on first start, with an empty list. Ship it with your pack.
+
+The creative menu does not follow `/reload`. It changes when you leave and rejoin the world, or on a server when you restart your game.
 
 An option that is left out keeps its default.
 
@@ -53,6 +71,21 @@ An option that is left out keeps its default.
 
 A bad entry in `items` is skipped with a warning in the log. If the file cannot be read or is over 1 MB, nothing is disabled until it is fixed.
 
+## Download
+
+Get it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/disabled-items/files). Put it on the server, and on the client too for singleplayer and to hide items from the creative menu. No other mods are needed.
+
+| Minecraft | Fabric | NeoForge | Forge |
+| --- | :---: | :---: | :---: |
+| 26.4.1 | Yes | Yes | |
+| 26.4 | Yes | Yes | |
+| 26.3 | Yes | Yes | Yes |
+| 26.2 | Yes | Yes | Yes |
+| 26.1.2 | Yes | Yes | Yes |
+| 1.21.1 | Yes | Yes | Yes |
+
+This repository holds the source of the 26.4.1 jars, version 1.0.1.
+
 ## Building
 
 Needs JDK 25. The Minecraft and NeoForge versions are set in `gradle.properties`, the Fabric versions in `ports/26.4.1-fabric/gradle.properties`.
@@ -61,3 +94,7 @@ Needs JDK 25. The Minecraft and NeoForge versions are set in `gradle.properties`
     ./gradlew -p ports/26.4.1-fabric build
 
 Each jar is written to `build/libs` of its own project.
+
+## Licence
+
+[MIT](LICENSE). Use it in any modpack.
