@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "disableditems",
+  "version": "${version}",
+  "name": "Disabled Items",
+  "description": "Lets modpack authors switch off items: no recipes, no loot, no use, hidden from creative and recipe viewers.",
+  "authors": ["doolecg"],
+  "license": "MIT",
+  "icon": "disableditems_icon.png",
+  "environment": "*",
+  "mixins": ["disableditems.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  }
+}

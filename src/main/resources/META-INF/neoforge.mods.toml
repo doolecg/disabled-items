@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="disableditems"
+version="${version}"
+displayName="Disabled Items"
+authors="doolecg"
+iconFile="disableditems_icon.png"
+description='''Lets modpack authors switch off items: no recipes, no loot, no use, hidden from creative and recipe viewers.'''
+
+[[mixins]]
+config="disableditems.mixins.json"
+
+[[dependencies.disableditems]]
+    modId="minecraft"
+    type="required"
+    versionRange="[${minecraft_version}]"
+    ordering="NONE"
+    side="BOTH"
